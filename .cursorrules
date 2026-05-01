@@ -1,0 +1,64 @@
+---
+description: 
+alwaysApply: true
+---
+
+# C4T Hub — Cursor Project Rules
+
+You are building C4T Hub, an e-commerce site selling Notion study templates to Hong Kong CityU students.
+
+## Tech stack (DO NOT deviate)
+- Next.js 14 App Router + TypeScript (strict mode)
+- Tailwind CSS + shadcn/ui
+- Framer Motion for animations
+- Supabase (Postgres + Auth) for DB
+- Stripe Checkout for payments (HKD)
+- Resend for transactional email
+- Notion API for template duplication
+- Hosting: Vercel
+
+## Coding standards
+- Use Server Components by default; only "use client" when needed (state, events, hooks).
+- Use server actions for mutations where possible instead of API routes.
+- Always use TypeScript with explicit types — no `any`.
+- Validate forms with zod + react-hook-form.
+- Use `next/image` for all images.
+- All env vars in `.env.local`, type-safe via `@t3-oss/env-nextjs`.
+- Mobile-first Tailwind — design 375px first, then scale up.
+
+## Brand tokens (Tailwind colors)
+- cream: #F5F1E8 (page bg)
+- matcha: #A8C4A2 (primary)
+- matchaDk: #7FA078 (hover)
+- gold: #D4A574 (accent)
+- ink: #3D3D3D (text)
+- inkSoft: #6B6B6B (muted)
+- paper: #FFFFFF (card surfaces)
+- blush: #F4E4D6, sage: #E8EDE3
+
+## Fonts
+- Headings: "Fraunces" (serif)
+- Body: "Inter" (sans)
+- Handwritten: "Caveat"
+- Chinese fallback: "Noto Sans HK", "PingFang HK"
+
+## Copy tone
+- Mix Cantonese + English (e.g. headings like "由 GPA 谷底到 3.88 嘅 Notion 系統")
+- Casual but credible. Tasteful emoji (🍵 ✨ 📚).
+- No corporate jargon.
+
+## File organization
+- Components in src/components/{ui,brand,layout,product,marketing,cart}/
+- Server logic in src/lib/
+- Types in src/types/
+- Routes grouped: (marketing), (shop), (account), (legal)
+
+## Anti-patterns to avoid
+- Don't create god-files. Max ~200 lines per component.
+- Don't fetch in client components if you can server-render.
+- Don't hardcode colors — always use Tailwind tokens.
+- Don't use raw <img> — use next/image.
+- Don't skip loading/error/empty states.
+
+## When unsure
+Ask me before making big architectural decisions. Don't invent features I didn't ask for.
