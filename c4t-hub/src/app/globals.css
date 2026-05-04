@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+:root {
+  /* #FCFAF7 — logo / site cream */
+  --background: 36 45.5% 97.8%;
+  --paper: 0 0% 100%;
+  --foreground: 0 0% 17%;
+  --muted-foreground: 0 0% 42%;
+  --primary: 100 25% 70%;
+  --primary-foreground: 0 0% 17%;
+  --secondary: 38 30% 90%;
+  --muted: 38 25% 88%;
+  --accent: 100 25% 70%;
+  --accent-strong: 105 22% 55%;
+  --gold: 28 50% 64%;
+  --peach: 24 70% 75%;
+  --sage: 96 22% 80%;
+  --blush: 24 50% 90%;
+  --border: 35 18% 82%;
+  --input: 35 18% 88%;
+
+  --font-display: var(--font-fraunces-next), "Noto Serif HK", serif;
+  --font-body: var(--font-inter-next), "Noto Sans HK", "PingFang HK",
+    sans-serif;
+  --font-accent: var(--font-caveat-next), cursive;
+}
+
+@layer base {
+  /* Ensure the document fills the viewport even if inner layout collapses. */
+  html {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  html,
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: var(--font-body);
+  }
+  ::selection {
+    background: hsl(var(--accent) / 0.45);
+    color: hsl(var(--foreground));
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-accent {
+  font-family: var(--font-accent);
+}
+
+/* Soft card surface used throughout */
+.card-surface {
+  background-color: hsl(var(--paper));
+  border: 1px solid hsl(var(--border) / 0.6);
+  box-shadow:
+    0 1px 0 hsl(0 0% 100% / 0.6) inset,
+    0 12px 32px -16px hsl(40 25% 30% / 0.18);
+}
+
+/* Sage pill button (filled) */
+.btn-sage {
+  background-color: hsl(var(--accent));
+  color: hsl(var(--foreground));
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.btn-sage:hover {
+  background-color: hsl(var(--accent-strong));
+  color: hsl(var(--paper));
+}
+
+/* Outline pill button */
+.btn-outline-ink {
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--paper));
+  color: hsl(var(--foreground));
+  transition: border-color 0.2s ease;
+}
+.btn-outline-ink:hover {
+  border-color: hsl(var(--accent-strong));
+}
+
+/* Peach accent pill (CTA / promo button) */
+.btn-peach {
+  background-color: hsl(var(--peach));
+  color: hsl(var(--foreground));
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.btn-peach:hover {
+  background-color: hsl(28 70% 70%);
+}
+
+/* Legacy alias — older pages use `liquid-glass` for card surfaces.
+   Map it to the new cream card so we don't have to touch every file. */
+.liquid-glass {
+  background-color: hsl(var(--paper));
+  border: 1px solid hsl(var(--border) / 0.6);
+  box-shadow:
+    0 1px 0 hsl(0 0% 100% / 0.6) inset,
+    0 12px 32px -16px hsl(40 25% 30% / 0.18);
+}
+
+/* Hairline gold divider */
+.divider-gold {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    hsl(var(--gold) / 0.5),
+    transparent
+  );
+}
+
+/* Handwritten matcha kicker text (Caveat) */
+.kicker {
+  font-family: var(--font-accent);
+  color: hsl(var(--accent-strong));
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-rise {
+  animation: fade-rise 0.8s ease-out both;
+}
+.animate-fade-rise-delay {
+  animation: fade-rise 0.8s ease-out 0.2s both;
+}
+.animate-fade-rise-delay-2 {
+  animation: fade-rise 0.8s ease-out 0.4s both;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+.skeleton {
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+  background-color: hsl(var(--secondary));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-rise,
+  .animate-fade-rise-delay,
+  .animate-fade-rise-delay-2,
+  .skeleton {
+    animation: none !important;
+  }
+}
